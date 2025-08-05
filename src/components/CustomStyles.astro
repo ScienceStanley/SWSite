@@ -1,63 +1,78 @@
 ---
 import '@fontsource-variable/inter';
-
-// 'DM Sans'
-// Nunito
-// Dosis
-// Outfit
-// Roboto
-// Literata
-// 'IBM Plex Sans'
-// Karla
-// Poppins
-// 'Fira Sans'
-// 'Libre Franklin'
-// Inconsolata
-// Raleway
-// Oswald
-// 'Space Grotesk'
-// Urbanist
+import '@fontsource/orbitron';
+import '@fontsource/rajdhani';
+import '@fontsource/press-start-2p';
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: 'Inter Variable';
-    --aw-font-serif: 'Inter Variable';
-    --aw-font-heading: 'Inter Variable';
+    --aw-font-sans: 'Rajdhani', 'Inter Variable';
+    --aw-font-serif: 'Rajdhani', 'Inter Variable';
+    --aw-font-heading: 'Orbitron', 'Inter Variable';
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(147 51 234); /* SwS Purple #9333ea */
+    --aw-color-secondary: rgb(6 182 212); /* SwS Cyan #06b6d4 */
+    --aw-color-accent: rgb(147 51 234); /* SwS Purple */
 
     --aw-color-text-heading: rgb(0 0 0);
     --aw-color-text-default: rgb(16 16 16);
     --aw-color-text-muted: rgb(16 16 16 / 66%);
     --aw-color-bg-page: rgb(255 255 255);
 
-    --aw-color-bg-page-dark: rgb(3 6 32);
+    --aw-color-bg-page-dark: rgb(10 10 10); /* SwS Black #0a0a0a */
 
     ::selection {
-      background-color: lavender;
+      background-color: rgb(147 51 234 / 30%);
+      color: rgb(6 182 212);
     }
   }
 
   .dark {
-    --aw-font-sans: 'Inter Variable';
-    --aw-font-serif: 'Inter Variable';
-    --aw-font-heading: 'Inter Variable';
+    --aw-font-sans: 'Rajdhani', 'Inter Variable';
+    --aw-font-serif: 'Rajdhani', 'Inter Variable';
+    --aw-font-heading: 'Orbitron', 'Inter Variable';
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(147 51 234); /* SwS Purple #9333ea */
+    --aw-color-secondary: rgb(6 182 212); /* SwS Cyan #06b6d4 */
+    --aw-color-accent: rgb(147 51 234); /* SwS Purple */
 
     --aw-color-text-heading: rgb(247, 248, 248);
     --aw-color-text-default: rgb(229 236 246);
     --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(3 6 32);
+    --aw-color-bg-page: rgb(10 10 10); /* SwS Black #0a0a0a */
 
     ::selection {
-      background-color: black;
-      color: snow;
+      background-color: rgb(147 51 234 / 30%);
+      color: rgb(6 182 212);
     }
+  }
+
+  /* SwS Custom Styles */
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, rgb(147 51 234), rgb(6 182 212));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hover effects */
+  .hover-glow:hover {
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+    transform: translateY(-2px);
+    transition: all 300ms ease;
   }
 </style>

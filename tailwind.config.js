@@ -12,11 +12,29 @@ export default {
         accent: 'var(--aw-color-accent)',
         default: 'var(--aw-color-text-default)',
         muted: 'var(--aw-color-text-muted)',
+        // SwS specific colors
+        'sws-purple': {
+          50: '#faf5ff',
+          300: '#d8b4fe',
+          600: '#9333ea', // Primary purple
+          900: '#581c87',
+        },
+        'sws-cyan': {
+          50: '#ecfeff',
+          300: '#67e8f9',
+          500: '#06b6d4', // Primary cyan
+          900: '#164e63',
+        },
+        'sws-black': '#0a0a0a', // Deep black background
       },
       fontFamily: {
         sans: ['var(--aw-font-sans, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
         serif: ['var(--aw-font-serif, ui-serif)', ...defaultTheme.fontFamily.serif],
         heading: ['var(--aw-font-heading, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
+        // SwS specific fonts
+        'orbitron': ['Orbitron', ...defaultTheme.fontFamily.sans],
+        'rajdhani': ['Rajdhani', ...defaultTheme.fontFamily.sans],
+        'pixel': ['"Press Start 2P"', ...defaultTheme.fontFamily.mono],
       },
 
       animation: {

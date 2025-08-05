@@ -1,30 +1,30 @@
 site:
-  name: AstroWind
-  site: 'https://astrowind.vercel.app'
+  name: Smarter with Science
+  site: 'https://smarterwithscience.org'
   base: '/'
   trailingSlash: false
 
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  googleSiteVerificationId: # To be added later
 
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: Smarter with Science
+    template: '%s — SwS'
+  description: "Democratizing science through community-driven research, open collaboration, and visual storytelling. Science for communities, by communities."
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: Smarter with Science
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/sws-og-image.png'
         width: 1200
         height: 628
     type: website
   twitter:
-    handle: '@onwidget'
-    site: '@onwidget'
+    handle: '@SmarterWithSci'
+    site: '@SmarterWithSci'
     cardType: summary_large_image
 
 i18n:
@@ -44,7 +44,7 @@ apps:
 
     list:
       isEnabled: true
-      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
+      pathname: 'research' # Changed to research for SwS
       robots:
         index: true
 
@@ -69,4 +69,4 @@ analytics:
       id: null # or "G-XXXXXXXXXX"
 
 ui:
-  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+  theme: 'dark' # SwS uses dark mode for cyberpunk aesthetic
