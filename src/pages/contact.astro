@@ -12,12 +12,12 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="Contact" title="Let's Connect!" />
+  <HeroText tagline="Contact" title="Join the Scientific Revolution" />
 
   <ContactUs
     id="form"
-    title="Drop us a message today!"
-    subtitle="For quicker answers, explore our FAQs section. You may find the solution you're looking  for right there! If not, our support team is delighted to help you."
+    title="Get Involved with SwS"
+    subtitle="Whether you're a researcher, community member, or organization, we'd love to hear from you. Let's build the future of science together."
     inputs={[
       {
         type: 'text',
@@ -34,45 +34,47 @@ const metadata = {
       label: 'Message',
     }}
     disclaimer={{
-      label:
-        'By submitting this contact form, you acknowledge and agree to the collection of your personal information.',
+      label: 'Your information will only be used to connect you with the SwS community. We respect your privacy.',
     }}
-    description="Our support team typically responds within 24 business hours."
+    description="A community member will respond within 48 hours."
   />
 
   <!-- Features2 Widget ************** -->
 
   <Features2
-    title="We are here to help!"
+    title="Ways to Get Involved"
     items={[
       {
-        title: 'General support',
-        description: `Chat with us for inquiries related to account management, website navigation, payment issues, accessing purchased templates or general questions about the website's functionality.`,
+        title: 'Start a Research Project',
+        description: `Have a community problem that needs scientific investigation? We'll help you design and execute a research project with global support.`,
+        icon: 'tabler:flask',
       },
       {
-        title: 'Contact sales',
+        title: 'Join a Pod',
         description:
-          'Chat with us for questions about purchases, customization options, licensing for commercial use, inquiries about specific template, etc.',
+          'Connect with researchers working on topics you care about. No prior experience needed - just curiosity and commitment.',
+        icon: 'tabler:users',
       },
       {
-        title: 'Technical support',
+        title: 'Host Science Sunday',
         description:
-          'Chat with us when facing issues like template installation, problems editing difficulties, compatibility issues with software or download errors, or other technical challenges related to using the templates.',
+          'Bring Science Sunday to your community. We provide materials, training, and ongoing support to help you get started.',
+        icon: 'tabler:calendar',
       },
       {
-        title: 'Phone',
-        description: '+1 (234) 567-890',
-        icon: 'tabler:headset',
+        title: 'Discord Community',
+        description: 'Join our vibrant Discord for real-time collaboration',
+        icon: 'tabler:brand-discord',
       },
       {
         title: 'Email',
-        description: 'contact@support.com',
+        description: 'hello@smarterwithscience.org',
         icon: 'tabler:mail',
       },
       {
-        title: 'Location',
-        description: '1234 Lorem Ipsum St, 12345, Miami, EEUU',
-        icon: 'tabler:map-pin',
+        title: 'GitHub',
+        description: 'Contribute to our open source projects',
+        icon: 'tabler:brand-github',
       },
     ]}
   />

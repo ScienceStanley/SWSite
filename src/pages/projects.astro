@@ -1,11 +1,21 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
-import Features2 from '~/components/widgets/Features2.astro';
+import SwSProjectCard from '~/components/widgets/SwSProjectCard.astro';
+import { getCollection } from 'astro:content';
 
 const metadata = {
   title: 'Projects',
 };
+
+// Get all projects from content collection
+const allProjects = await getCollection('projects');
+const projects = allProjects.sort((a, b) => {
+  // Featured projects first
+  if (a.data.featured && !b.data.featured) return -1;
+  if (!a.data.featured && b.data.featured) return 1;
+  return 0;
+});
 ---
 
 <Layout metadata={metadata}>
@@ -15,47 +25,52 @@ const metadata = {
     subtitle="Real science solving real problems in real communities"
   />
 
-  <Features2
-    title="Active Projects"
-    subtitle="Click on any project to learn more and get involved"
-    columns={2}
-    items={[
-      {
-        title: 'eDNA Youth Explorers',
-        description: 'Empowering youth to monitor ocean health through environmental DNA sampling. Students collect water samples, extract DNA, and identify species to track ecosystem changes.',
-        icon: 'tabler:dna',
-        callToAction: {
-          text: 'Learn More',
-          href: '/projects/edna-youth-explorers',
-        },
-      },
-      {
-        title: 'Clean Air Classrooms',
-        description: 'Building DIY air quality sensors with students to monitor and improve classroom environments. Data-driven approach to ensuring healthy learning spaces.',
-        icon: 'tabler:wind',
-        callToAction: {
-          text: 'Learn More',
-          href: '/projects/clean-air-classrooms',
-        },
-      },
-      {
-        title: 'Music of Life',
-        description: 'Translating genetic sequences into musical compositions. Making genomics accessible through sound, allowing people to hear the patterns in DNA.',
-        icon: 'tabler:music',
-        callToAction: {
-          text: 'Learn More',
-          href: '/projects/music-of-life',
-        },
-      },
-      {
-        title: 'The Time Bank',
-        description: 'Creating a skill-sharing economy where scientists trade expertise for community needs. One hour of your expertise equals one hour of someone else\'s.',
-        icon: 'tabler:clock',
-        callToAction: {
-          text: 'Learn More',
-          href: '/projects/time-bank',
-        },
-      },
-    ]}
-  />
+  <section class="px-4 py-16 mx-auto max-w-7xl sm:px-6">
+    <div class="mb-12 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold font-orbitron text-white mb-4 gradient-text">Active Projects</h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">Click on any project to learn more and get involved</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <SwSProjectCard
+        title="eDNA Youth Explorers"
+        description="Empowering youth to monitor ocean health through environmental DNA sampling. Young explorers collect water samples to track marine biodiversity and ecosystem changes."
+        image="~/assets/images/projects/edna-youth-pixel.png"
+        imageWidth={800}
+        imageHeight={600}
+        icon="tabler:dna"
+        href="/projects/edna-youth-explorers"
+      />
+
+      <SwSProjectCard
+        title="Clean Air Classrooms"
+        description="Building air quality sensors with students to ensure healthy learning environments. DIY sensors track particle counts and help improve indoor air quality."
+        image="~/assets/images/projects/clean-air-pixel.png"
+        imageWidth={800}
+        imageHeight={600}
+        icon="tabler:wind"
+        href="/projects/clean-air-classrooms"
+      />
+
+      <SwSProjectCard
+        title="Music of Life"
+        description="Translating genetic sequences into music to make genomics accessible to everyone. DNA becomes melody, making complex biology tangible through sound."
+        image="~/assets/images/projects/music-of-life-pixel.png"
+        imageWidth={800}
+        imageHeight={600}
+        icon="tabler:music"
+        href="/projects/music-of-life"
+      />
+
+      <SwSProjectCard
+        title="The Time Bank"
+        description="Creating a skill-sharing economy where scientists trade expertise for community needs. Connect research skills with real-world challenges."
+        image="~/assets/images/projects/time-bank-pixel.png"
+        imageWidth={800}
+        imageHeight={600}
+        icon="tabler:clock"
+        href="/projects/time-bank"
+      />
+    </div>
+  </section>
 </Layout>

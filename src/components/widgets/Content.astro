@@ -5,6 +5,7 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
 import ItemGrid from '~/components/ui/ItemGrid.astro';
+import { processMarkdown, hasMarkdown } from '~/utils/markdown';
 
 const {
   title = await Astro.slots.render('title'),
@@ -23,6 +24,9 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+
+// Process markdown content if needed
+const processedContent = content && hasMarkdown(content) ? processMarkdown(content) : content;
 ---
 
 <WidgetWrapper
@@ -44,7 +48,7 @@ const {
   <div class="mx-auto max-w-7xl p-4 md:px-8">
     <div class={`md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:gap-16`}>
       <div class="md:basis-1/2 self-center">
-        {content && <div class="mb-12 text-lg dark:text-slate-400" set:html={content} />}
+        {processedContent && <div class="mb-12 text-xl leading-relaxed dark:text-slate-300 prose prose-xl dark:prose-invert max-w-none prose-p:mb-6 prose-li:mb-2 prose-headings:mt-8 prose-headings:mb-4" set:html={processedContent} />}
 
         {
           callToAction && (

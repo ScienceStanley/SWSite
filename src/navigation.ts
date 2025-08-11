@@ -16,14 +16,22 @@ export const headerData = {
     },
     {
       text: 'Research',
-      href: getBlogPermalink(),
+      href: getPermalink('/research'),
     },
     {
       text: 'Science Sunday',
       href: getPermalink('/science-sunday'),
     },
   ],
-  actions: [],
+  actions: [
+    {
+      text: 'Community',
+      href: 'https://discord.com/invite/smarter',
+      target: '_blank',
+      icon: 'tabler:brand-discord',
+      variant: 'primary',
+    },
+  ],
 };
 
 export const footerData = {
@@ -34,7 +42,7 @@ export const footerData = {
         { text: 'About SwS', href: getPermalink('/about') },
         { text: 'Projects', href: getPermalink('/projects') },
         { text: 'Pods', href: getPermalink('/pods') },
-        { text: 'Research', href: getBlogPermalink() },
+        { text: 'Research', href: getPermalink('/research') },
       ],
     },
     {
@@ -46,12 +54,10 @@ export const footerData = {
       ],
     },
   ],
-  secondaryLinks: [
-    { text: 'Privacy', href: getPermalink('/privacy') },
-  ],
+  secondaryLinks: [{ text: 'Privacy', href: getPermalink('/privacy') }],
   socialLinks: [
     { ariaLabel: 'Github', icon: 'tabler:brand-github', href: 'https://github.com/smarterwithscience' },
-    { ariaLabel: 'Discord', icon: 'tabler:brand-discord', href: '#' },
+    { ariaLabel: 'Discord', icon: 'tabler:brand-discord', href: 'https://discord.com/invite/smarter' },
     { ariaLabel: 'X', icon: 'tabler:brand-x', href: 'https://x.com/SmarterWithSci' },
   ],
   footNote: `

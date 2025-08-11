@@ -1,0 +1,57 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+import { getCollection } from 'astro:content';
+
+const metadata = {
+  title: 'Research Blog',
+  description: 'Latest findings, insights, and stories from the SwS community research network.',
+};
+
+// Get all research posts from content collection
+const allPosts = await getCollection('research');
+const posts = allPosts
+  .sort((a, b) => {
+    const dateA = new Date(a.data.publishDate || 0);
+    const dateB = new Date(b.data.publishDate || 0);
+    return dateB.getTime() - dateA.getTime();
+  })
+  .map((post) => ({
+    title: post.data.title,
+    excerpt:
+      post.data.excerpt ||
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    publishDate: post.data.publishDate || new Date().toISOString(),
+    image: post.data.image || '~/assets/images/hero/science-sunday-hero.png',
+    category: post.data.category || 'Research',
+    tags: post.data.tags || ['science', 'research'],
+    author: post.data.author || 'SwS Community',
+    permalink: `/research/${post.slug}`,
+  }));
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Research Blog"
+    title="Community Science Insights"
+    subtitle="Discoveries, methods, and stories from community-driven research"
+  />
+
+  <section class="px-4 py-16 mx-auto max-w-7xl sm:px-6">
+    <div class="mb-12 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold font-orbitron text-white mb-4 gradient-text">Latest Research Posts</h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+        Explore findings and insights from our global research community
+      </p>
+    </div>
+
+    <BlogLatestPosts title="" posts={posts.slice(0, 12)} />
+
+    {
+      posts.length === 0 && (
+        <p class="text-center text-gray-400 mt-8">No research posts found. Check back soon for updates!</p>
+      )
+    }
+  </section>
+</Layout>

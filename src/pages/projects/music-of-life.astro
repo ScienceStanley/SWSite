@@ -1,0 +1,169 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Music of Life — Making genomics accessible through sound',
+  description:
+    'Translating genetic sequences into musical compositions. Making genomics accessible through sound, allowing people to hear the patterns in DNA.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Project Hero -->
+  <Hero
+    id="project-hero"
+    image={{
+      src: '~/assets/images/projects/music-of-life.png',
+      alt: 'DNA double helix transforming into musical notes and sound waves',
+    }}
+  />
+
+  <!-- Project Overview -->
+  <Content
+    id="overview"
+    title="When DNA Becomes Symphony"
+    subtitle="Making the invisible patterns of life audible to all"
+    content={`
+Every living thing carries a musical score written in molecules. The Music of Life project transforms genetic sequences into actual music, making the complex beauty of genomics accessible to everyone – including those who can't see traditional visualizations.
+
+### The Science of Sound
+
+DNA consists of four bases: Adenine (A), Thymine (T), Guanine (G), and Cytosine (C). By mapping these to musical notes, rhythms, and instruments, we can "play" genetic sequences and hear patterns that might be invisible to the eye.
+
+### Beyond Visualization
+
+For the visually impaired, genomics has been largely inaccessible. Music of Life opens this field to everyone by turning data into sound. Mutations become dischords. Gene families share melodic themes. Evolution plays out in harmonic progressions.
+    `}
+  />
+
+  <!-- How It Works -->
+  <Features2
+    id="process"
+    title="From Sequence to Symphony"
+    subtitle="The art and science of genetic music"
+    columns={2}
+    items={[
+      {
+        title: 'Sequence Selection',
+        description:
+          'Choose genes with interesting patterns: cancer suppressors, ancient DNA, or genes shared across species. Each tells a different story.',
+        icon: 'tabler:dna',
+      },
+      {
+        title: 'Musical Mapping',
+        description:
+          'Convert DNA bases to notes using various scales. Map codons to chords. Assign instruments based on gene function.',
+        icon: 'tabler:music',
+      },
+      {
+        title: 'Pattern Enhancement',
+        description:
+          'Highlight important features: promoter regions become crescendos, mutations add percussion, repetitive sequences create rhythms.',
+        icon: 'tabler:wave-sine',
+      },
+      {
+        title: 'Collaborative Composition',
+        description:
+          'Musicians and scientists work together to create pieces that are both scientifically accurate and aesthetically beautiful.',
+        icon: 'tabler:users',
+      },
+    ]}
+  />
+
+  <!-- Featured Compositions -->
+  <Content
+    id="compositions"
+    isReversed
+    title="Featured Genetic Symphonies"
+    content={`
+### The p53 Guardian Suite
+The tumor suppressor gene p53, guardian of the genome, rendered as a protective orchestral piece. Mutations that cause cancer introduce jarring dissonance.
+
+### Evolutionary Variations
+Compare the same gene across species through music. Hear how the cytochrome c gene evolved from bacteria to humans in a 10-minute composition.
+
+### COVID-19 Spike Sonata
+The spike protein that changed the world, transformed into an eerily beautiful piano piece. Each variant creates a different variation on the theme.
+
+### Your Personal Genome
+Commission a musical interpretation of your own DNA. Popular for weddings, where couple's genomes blend into a unique duet.
+    `}
+    image={{
+      src: '~/assets/images/projects/music-of-life.png',
+      alt: 'Musical notation overlaid with DNA sequences',
+    }}
+  />
+
+  <!-- Applications -->
+  <Features2
+    id="applications"
+    title="Beyond Entertainment"
+    subtitle="Real applications in education, research, and accessibility"
+    columns={3}
+    items={[
+      {
+        title: 'Education',
+        description:
+          'Students remember genetic patterns better when associated with melodies. Musical mnemonics for molecular biology.',
+        icon: 'tabler:school',
+      },
+      {
+        title: 'Research',
+        description:
+          'Scientists report finding patterns through audio that they missed visually. New tool for sequence analysis.',
+        icon: 'tabler:microscope',
+      },
+      {
+        title: 'Therapy',
+        description:
+          'Personalized genomic music used in meditation and healing practices. Your DNA as a therapeutic soundscape.',
+        icon: 'tabler:heart',
+      },
+      {
+        title: 'Accessibility',
+        description: 'Blind scientists can now "see" genetic data through sound. Opening genomics to all researchers.',
+        icon: 'tabler:accessible',
+      },
+      {
+        title: 'Art',
+        description: 'Gallery installations and concerts featuring genetic music. Science meets art in public spaces.',
+        icon: 'tabler:palette',
+      },
+      {
+        title: 'Diagnosis',
+        description:
+          'Trained listeners can identify genetic abnormalities by ear. New frontier in medical diagnostics.',
+        icon: 'tabler:stethoscope',
+      },
+    ]}
+  />
+
+  <!-- Call to Action -->
+  <CallToAction
+    id="cta"
+    title="Compose Your Genetic Symphony"
+    subtitle="Turn your DNA into music or explore our library"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Listen to Examples',
+        href: '/contact?project=music-of-life',
+        icon: 'tabler:headphones',
+      },
+      {
+        text: 'Create Your Own',
+        href: '#',
+        icon: 'tabler:vinyl',
+      },
+    ]}
+  >
+    <p class="text-lg text-gray-300">
+      Whether you're a scientist seeking new insights, an educator making genetics memorable, or simply curious about
+      the music within you, the Music of Life awaits.
+    </p>
+  </CallToAction>
+</Layout>

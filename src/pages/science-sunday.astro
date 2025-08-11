@@ -1,0 +1,110 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+
+const metadata = {
+  title: 'Science Sunday  Weekly community science gatherings',
+  description: 'Join local and virtual Science Sunday events worldwide. Learn, collaborate, and contribute to community-driven research.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Science Sunday Hero -->
+  <Hero
+    id="science-sunday-hero"
+    image={{ 
+      src: '~/assets/images/hero/science-sunday-banner.jpg', 
+      alt: 'Science Sunday community gathering' 
+    }}
+  />
+
+  <!-- What is Science Sunday -->
+  <Content
+    id="what-is-science-sunday"
+    title="What is Science Sunday?"
+    subtitle="Weekly community science gatherings worldwide"
+    content={`
+**Science Sunday** brings communities together to explore, learn, and create. Every week, we transform curiosity into discovery.
+
+### What Happens
+
+- **Open Lab** (2-4 PM) — Work on projects, get help, learn new skills
+- **Show & Tell** (4-5 PM) — Share findings, propose ideas, celebrate wins
+- **All Welcome** — No experience needed, just bring curiosity
+    `}
+    image={{
+      src: '~/assets/images/science-sunday/building.jpg',
+      alt: 'Science Sunday community space',
+      width: 600,
+      height: 600,
+    }}
+  />
+
+  <!-- Global Locations -->
+  <Features
+    id="locations"
+    title="Science Sunday Locations"
+    subtitle="Find a gathering near you or start one in your community"
+    columns={2}
+    items={[
+      {
+        title: 'Venice Beach, CA',
+        description: 'Every Sunday 2-5 PM PST • Venice Community Center • Join our flagship location',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Austin, TX',
+        description: 'Coming Soon! • Building our Texas community • Be a founding member',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Virtual Global',
+        description: '24/7 Discord Community • Weekly virtual sessions • Connect from anywhere',
+        icon: 'tabler:world',
+      },
+      {
+        title: 'Your City?',
+        description: 'Start a Science Sunday chapter • Full support provided • Join the movement',
+        icon: 'tabler:plus',
+      },
+    ]}
+  />
+
+  <!-- How to Participate -->
+  <Content
+    id="how-to-participate"
+    title="How to Participate"
+    isReversed
+    content={`
+## Join the Movement
+
+### 📍 Attend Science Sunday
+
+**Venice Beach**: Every Sunday, 2-5 PM at Venice Community Center
+**Virtual**: Join our Discord for 24/7 community and weekly sessions
+
+### 🚀 Start a Chapter
+
+Want Science Sunday in your city? We provide:
+- Startup guide & materials
+- Facilitator training
+- Ongoing support
+- Global community connection
+
+### 💻 Virtual Options
+
+Can't join in person? Connect online:
+- **Discord Community** — Always active
+- **Sunday Sessions** — Live streamed weekly
+- **Project Collaboration** — Work with teams worldwide
+    `}
+    image={{
+      src: '~/assets/images/science-sunday/sciencesunday.jpg',
+      alt: 'Science Sunday participants collaborating',
+      width: 600,
+      height: 600,
+    }}
+  />
+</Layout>

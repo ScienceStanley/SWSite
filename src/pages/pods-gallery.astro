@@ -1,0 +1,60 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import SwSProjectCard from '~/components/widgets/SwSProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const metadata = {
+  title: 'Research Pods',
+  description:
+    "Join autonomous research teams tackling the world's biggest challenges through community-driven science.",
+};
+
+// Get all pods from content collection
+const allPods = await getCollection('pods');
+const pods = allPods.sort((a, b) => {
+  // Active pods first
+  if (a.data.active && !b.data.active) return -1;
+  if (!a.data.active && b.data.active) return 1;
+  return 0;
+});
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="Research Pods"
+    title="Self-Organizing Science Communities"
+    subtitle="Autonomous teams researching what matters to their communities"
+    image={{
+      src: '~/assets/images/hero/pods-hero.png',
+      alt: 'Research pods visualization',
+    }}
+  />
+
+  <section class="px-4 py-16 mx-auto max-w-7xl sm:px-6">
+    <div class="mb-12 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold font-orbitron text-white mb-4 gradient-text">Active Research Pods</h2>
+      <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+        Click on any pod to learn more about their research focus and how to join
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        pods.map((pod) => (
+          <SwSProjectCard
+            title={pod.data.title}
+            description={pod.data.description}
+            image={pod.data.image || '~/assets/images/hero/pods-hero.png'}
+            imageWidth={800}
+            imageHeight={600}
+            icon="tabler:hexagon"
+            href={`/pods/${pod.slug}`}
+          />
+        ))
+      }
+    </div>
+
+    {pods.length === 0 && <p class="text-center text-gray-400 mt-8">No pods found. Check back soon!</p>}
+  </section>
+</Layout>

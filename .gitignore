@@ -1,24 +1,80 @@
-# build output
+# Build outputs
 dist/
 .output/
+.astro/
+.vercel/
+.netlify/
 
-# dependencies
+# Dependencies
 node_modules/
+.pnpm-store/
 
-# logs
+# Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-
-# environment variables
+# Environment variables
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-specific files
 .DS_Store
+Thumbs.db
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
 
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Cache
+.cache/
+.parcel-cache/
+.turbo/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+tmp/
+temp/
+
+# Debug screenshots
+*.debug.png
+homepage-fixed.png
+research-page.png
+nav-debug-*.png
+tests/visual/screenshots/*.png
+!tests/visual/report.html
+
+# Package manager lock files (keep one consistent)
+package-lock.json
+yarn.lock
 pnpm-lock.yaml
 
-.astro
+# Obsidian sync files (if using vault)
+.obsidian/
+*.sync-conflict-*
+
+# Custom SwS patterns
+*.backup
+*.old
+TODO.local.md
+.env.local

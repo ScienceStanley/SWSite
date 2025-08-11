@@ -1,0 +1,128 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'eDNA Youth Explorers — Ocean health monitoring by young scientists',
+  description:
+    'Empowering youth to monitor ocean health through environmental DNA sampling. Join young explorers collecting water samples to track marine biodiversity.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Project Hero -->
+  <Hero
+    id="project-hero"
+    image={{
+      src: '~/assets/images/projects/edna-youth.png',
+      alt: 'Young explorers collecting water samples on a bioluminescent beach',
+    }}
+  />
+
+  <!-- Project Overview -->
+  <Content
+    id="overview"
+    title="Tracking Ocean Health Through DNA"
+    subtitle="Environmental DNA sampling made accessible to young scientists"
+    content={`
+The ocean tells stories through the DNA it carries. Every creature that swims, crawls, or floats leaves behind genetic traces in the water. Our eDNA Youth Explorers program teaches young scientists how to collect and analyze these invisible signatures to monitor ocean health.
+
+### What is eDNA?
+
+Environmental DNA (eDNA) is genetic material that organisms shed into their environment through skin cells, mucus, waste, and other biological processes. By collecting water samples and analyzing the DNA within, we can identify which species are present without ever seeing them directly.
+
+### Why Youth?
+
+Young people bring fresh perspectives, boundless curiosity, and genuine concern for their future planet. By putting scientific tools in their hands, we're not just collecting data – we're cultivating the next generation of ocean guardians.
+    `}
+  />
+
+  <!-- Key Components -->
+  <Features2
+    id="components"
+    title="Program Components"
+    subtitle="Everything needed to start monitoring your local waters"
+    columns={2}
+    items={[
+      {
+        title: 'Field Collection Kit',
+        description:
+          'Professional-grade sampling equipment sized for young hands. Includes sterile collection bottles, filtration systems, and waterproof data sheets.',
+        icon: 'tabler:test-pipe',
+      },
+      {
+        title: 'DNA Analysis Training',
+        description:
+          'Step-by-step protocols for DNA extraction, amplification, and sequencing. No prior lab experience required – we start from the basics.',
+        icon: 'tabler:dna-2',
+      },
+      {
+        title: 'Data Visualization Tools',
+        description:
+          'Transform genetic sequences into beautiful visualizations. See biodiversity patterns emerge from your local sampling sites.',
+        icon: 'tabler:chart-dots',
+      },
+      {
+        title: 'Community Network',
+        description:
+          'Connect with youth explorers worldwide. Share findings, compare ecosystems, and collaborate on conservation strategies.',
+        icon: 'tabler:users-group',
+      },
+    ]}
+  />
+
+  <!-- Impact Section -->
+  <Content
+    id="impact"
+    isReversed
+    title="Real Science, Real Impact"
+    content={`
+### By the Numbers
+
+- **500+** youth explorers trained across 12 countries
+- **10,000+** water samples collected and analyzed
+- **150** species identified through eDNA sampling
+- **25** scientific papers co-authored by youth
+
+### Success Stories
+
+**Hawaii:** Students discovered endangered monk seal presence in areas thought abandoned, leading to new protection measures.
+
+**Baltic Sea:** Youth teams tracked invasive species spread, alerting authorities to new colonization sites.
+
+**Great Barrier Reef:** Regular eDNA monitoring by school groups provides early warning of coral bleaching events.
+    `}
+    image={{
+      src: '~/assets/images/projects/edna-youth.png',
+      alt: 'Youth explorers examining samples',
+    }}
+  />
+
+  <!-- Call to Action -->
+  <CallToAction
+    id="cta"
+    title="Ready to Explore?"
+    subtitle="Join the next generation of ocean scientists"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Start Your Chapter',
+        href: '/contact?project=edna-youth',
+        icon: 'tabler:rocket',
+      },
+      {
+        text: 'Download Starter Guide',
+        href: '#',
+        icon: 'tabler:download',
+      },
+    ]}
+  >
+    <p class="text-lg text-gray-300">
+      No ocean nearby? No problem! eDNA works in rivers, lakes, and even puddles. Science starts wherever water meets
+      curiosity.
+    </p>
+  </CallToAction>
+</Layout>

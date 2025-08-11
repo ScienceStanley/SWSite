@@ -65,6 +65,48 @@ const postCollection = defineCollection({
   }),
 });
 
+const projectCollection = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '**/*.mdx'], base: 'src/content/placeholders/projects' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    category: z.string().optional(),
+    image: z.string().optional(),
+    featured: z.boolean().optional(),
+    placeholder: z.boolean().optional(),
+  }),
+});
+
+const podCollection = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '**/*.mdx'], base: 'src/content/placeholders/pods' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    focus: z.string().optional(),
+    members: z.number().optional(),
+    image: z.string().optional(),
+    active: z.boolean().optional(),
+    placeholder: z.boolean().optional(),
+  }),
+});
+
+const researchCollection = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '**/*.mdx'], base: 'src/content/placeholders/blog' }),
+  schema: z.object({
+    title: z.string(),
+    excerpt: z.string().optional(),
+    publishDate: z.string().optional(),
+    author: z.string().optional(),
+    category: z.string().optional(),
+    image: z.string().optional(),
+    tags: z.array(z.string()).optional(),
+    placeholder: z.boolean().optional(),
+  }),
+});
+
 export const collections = {
   post: postCollection,
+  projects: projectCollection,
+  pods: podCollection,
+  research: researchCollection,
 };

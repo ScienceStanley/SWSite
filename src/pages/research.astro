@@ -1,0 +1,140 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+
+const metadata = {
+  title: 'Research — Open science insights from the SwS community',
+  description:
+    'Explore research findings, methodologies, and insights from community-driven science projects around the world.',
+};
+
+// Get research posts from content collection
+const allPosts = await getCollection('research');
+const posts = allPosts.slice(0, 9); // Show latest 9 posts
+
+// Categories for filtering
+const categories = [
+  'Environmental Science',
+  'Community Health',
+  'Biotechnology',
+  'Data Science',
+  'Citizen Science',
+  'Open Hardware',
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- Research Hero -->
+  <Hero
+    tagline="Research"
+    title="Community Science Insights"
+    subtitle="Discoveries, methodologies, and stories from the frontier of open science"
+  />
+
+  <!-- Categories Filter -->
+  <section class="px-4 py-8 mx-auto max-w-7xl sm:px-6">
+    <div class="flex flex-wrap gap-3 justify-center mb-12">
+      <button
+        class="px-4 py-2 rounded-full bg-sws-purple-600 text-white font-medium hover:bg-sws-purple-500 transition-colors"
+      >
+        All Research
+      </button>
+      {
+        categories.map((category) => (
+          <button class="px-4 py-2 rounded-full border border-gray-600 text-gray-300 font-medium hover:border-sws-cyan-500 hover:text-sws-cyan-500 transition-colors">
+            {category}
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Research Grid -->
+  <section class="px-4 py-8 mx-auto max-w-7xl sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        posts.map((post) => (
+          <article class="sws-card group cursor-pointer" data-href={`/research/${post.slug}`}>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-xs font-medium text-sws-cyan-500 uppercase tracking-wider">
+                  {post.data.category || 'Research'}
+                </span>
+                <span class="text-xs text-gray-500">•</span>
+                <time class="text-xs text-gray-500">{post.data.publishDate || 'Recent'}</time>
+              </div>
+
+              <h3 class="text-xl font-bold font-orbitron text-white mb-3 group-hover:text-glow-cyan transition-all duration-300">
+                {post.data.title}
+              </h3>
+
+              <p class="text-gray-300 text-sm leading-relaxed mb-4 line-clamp-3">{post.data.excerpt}</p>
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-400">By {post.data.author || 'SwS Community'}</span>
+                <div class="flex items-center text-sws-cyan-500 text-sm font-medium group-hover:text-glow-cyan transition-all duration-300">
+                  <span>Read</span>
+                  <Icon
+                    name="tabler:arrow-right"
+                    class="w-4 h-4 ml-1 transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    {
+      posts.length === 0 && (
+        <div class="text-center py-12">
+          <Icon name="tabler:flask" class="w-16 h-16 mx-auto text-gray-600 mb-4" />
+          <p class="text-gray-400 text-lg">Research articles coming soon!</p>
+          <p class="text-gray-500 text-sm mt-2">Check back for insights from our community science projects.</p>
+        </div>
+      )
+    }
+  </section>
+
+  <!-- Call to Action -->
+  <section class="px-4 py-16 mx-auto max-w-4xl sm:px-6 text-center">
+    <div class="p-8 rounded-2xl bg-gradient-to-r from-sws-purple-900/20 to-sws-cyan-900/20 border border-gray-800">
+      <h2 class="text-2xl font-bold font-orbitron text-white mb-4">Share Your Research</h2>
+      <p class="text-gray-300 mb-6">Have findings from a community science project? We'd love to feature your work.</p>
+      <a
+        href="/contact"
+        class="inline-flex items-center px-6 py-3 rounded-full bg-sws-purple-600 text-white font-medium hover:bg-sws-purple-500 transition-colors"
+      >
+        Submit Your Research
+        <Icon name="tabler:arrow-right" class="w-5 h-5 ml-2" />
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Add click handlers for article cards
+  document.addEventListener('DOMContentLoaded', () => {
+    const articles = document.querySelectorAll('[data-href]');
+    articles.forEach((article) => {
+      article.addEventListener('click', () => {
+        const href = article.getAttribute('data-href');
+        if (href) {
+          window.location.href = href;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

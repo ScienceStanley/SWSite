@@ -1,7 +1,9 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
 import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
   title: 'Smarter with Science — Democratizing science through community-driven research',
@@ -13,41 +15,98 @@ const metadata = {
   <!-- Hero Widget ******************* -->
   <Hero
     id="hero"
-    image={{ 
-      src: '~/assets/images/hero-image.png', 
-      alt: 'Cosmic to molecular visualization representing the scope of science' 
+    image={{
+      src: '~/assets/images/hero/sws-pixel-banner-final.png',
+      alt: 'Smarter with Science - Community-driven research making science accessible to all',
+      width: 1792,
+      height: 1024,
     }}
   >
     <!-- No text overlay - just the image speaks for itself -->
   </Hero>
 
-  <!-- Projects Gallery ******************* -->
+  <!-- Mission Statement ******************* -->
+  <Content
+    id="mission"
+    tagline="Our Mission"
+    title="Democratizing Science Through Community"
+    subtitle="Smarter with Science believes that the best science happens when communities lead, technology serves, and wonder drives discovery."
+    content="We're building a future where cutting-edge research is accessible, collaborative, and directly connected to the communities it serves. Through hands-on projects, open tools, and inclusive practices, we're making science smarter by making it more human."
+    image={{
+      src: '~/assets/images/hero/community-scientists.png',
+      alt: 'Community scientists working together on positive projects',
+      width: 800,
+      height: 600,
+    }}
+    callToAction={{
+      target: '_blank',
+      text: 'Learn More About SwS',
+      icon: 'tabler:chevron-right',
+      href: '/about',
+    }}
+  />
+
+  <!-- Core Areas ******************* -->
   <Features
-    id="projects"
-    title="Current Projects"
-    subtitle="Community-driven research initiatives making science accessible to all"
-    columns={3}
+    id="core-areas"
+    tagline="What We Do"
+    title="Four Pillars of Community-Driven Science"
+    subtitle="From cutting-edge technology consulting to grassroots research incubation, we support science at every scale."
     items={[
       {
-        title: 'eDNA Youth Explorers',
-        description: 'Empowering youth to monitor ocean health through environmental DNA sampling.',
-        icon: 'tabler:dna',
+        title: 'Scientific Technology Consulting',
+        description: 'Full-stack technology solutions for data-driven deep tech research, helping organizations unlock the power of their scientific data.',
+        icon: 'tabler:code',
+        callToAction: {
+          target: '_self',
+          text: 'Explore Services',
+          href: '/core',
+        },
       },
       {
-        title: 'Clean Air Classrooms',
-        description: 'Building air quality sensors with students to ensure healthy learning environments.',
-        icon: 'tabler:wind',
+        title: 'Impact Research Incubation',
+        description: 'Supporting locally-contextualized research that addresses real community challenges, starting in Venice Beach and expanding globally.',
+        icon: 'tabler:seedling',
+        callToAction: {
+          target: '_self',
+          text: 'View Projects',
+          href: '/projects',
+        },
       },
       {
-        title: 'Music of Life',
-        description: 'Translating genetic sequences into music to make genomics accessible to everyone.',
-        icon: 'tabler:music',
+        title: 'Builder & Founder Support',
+        description: 'Unique community-driven full-stack technology incubation for high-impact STEAM builders and founders through our pod system.',
+        icon: 'tabler:users',
+        callToAction: {
+          target: '_self',
+          text: 'Join a Pod',
+          href: '/pods',
+        },
       },
       {
-        title: 'The Time Bank',
-        description: 'Creating a skill-sharing economy where scientists trade expertise for community needs.',
-        icon: 'tabler:clock',
+        title: 'Independent Researcher Programs',
+        description: 'Grants, resources, and community support for independent researchers working in open, citizen, and decentralized science.',
+        icon: 'tabler:school',
+        callToAction: {
+          target: '_self',
+          text: 'Research Blog',
+          href: '/research',
+        },
       },
     ]}
+  />
+
+  <!-- Community Call to Action ******************* -->
+  <CallToAction
+    id="community-cta"
+    title="Join Our Community"
+    subtitle="Connect with scientists, builders, and curious minds from around the world in our Discord community."
+    actions={[{
+      variant: 'primary',
+      text: 'Join Discord',
+      href: 'https://discord.gg/smarterwithscience',
+      target: '_blank',
+      icon: 'tabler:brand-discord',
+    }]}
   />
 </Layout>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwS Banner Preview</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #9333ea;
+            margin-bottom: 40px;
+        }
+        .banner-container {
+            margin-bottom: 40px;
+            border: 2px solid #9333ea;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .banner-title {
+            background: linear-gradient(90deg, #9333ea, #06b6d4);
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .banner-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .instructions {
+            text-align: center;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .instructions code {
+            background: #2a2a2a;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #06b6d4;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎨 SwS Banner Options</h1>
+    
+    <div class="instructions">
+        <p>Review each banner option below. To use a banner, update <code>index.astro</code> with:</p>
+        <p><code>src: '~/assets/images/hero/[banner-filename].png'</code></p>
+    </div>
+
+    <div class="banner-container">
+        <div class="banner-title">1. Typography Focus (banner-typography.png)</div>
+        <img src="src/assets/images/hero/banner-typography.png" alt="Typography Focus" class="banner-image">
+    </div>
+
+    <div class="banner-container">
+        <div class="banner-title">2. Ghibli Text (banner-ghibli-text.png)</div>
+        <img src="src/assets/images/hero/banner-ghibli-text.png" alt="Ghibli Text" class="banner-image">
+    </div>
+
+    <div class="banner-container">
+        <div class="banner-title">3. Clean Modern (banner-clean.png)</div>
+        <img src="src/assets/images/hero/banner-clean.png" alt="Clean Modern" class="banner-image">
+    </div>
+
+    <div class="banner-container">
+        <div class="banner-title">4. Quick Test (smarter-text-banner.png)</div>
+        <img src="src/assets/images/hero/smarter-text-banner.png" alt="Quick Test" class="banner-image">
+    </div>
+
+    <div class="banner-container">
+        <div class="banner-title">Previous Options:</div>
+        <img src="src/assets/images/hero/pixel-banner-simple.png" alt="Pixel Simple" class="banner-image">
+    </div>
+
+</body>
+</html>

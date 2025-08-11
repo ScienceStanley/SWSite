@@ -1,0 +1,103 @@
+---
+import Image from '~/components/common/Image.astro';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  icon?: string;
+  href?: string;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  image,
+  imageWidth = 400,
+  imageHeight = 300,
+  icon = 'tabler:flask',
+  href,
+  class: className = '',
+} = Astro.props;
+---
+
+<div class={`sws-card group cursor-pointer ${className}`} {...href ? { 'data-href': href } : {}}>
+  {
+    image && (
+      <div class="relative mb-4 overflow-hidden rounded-md">
+        {image.startsWith('/images/') ? (
+          <img
+            src={image}
+            alt={title}
+            width={imageWidth}
+            height={imageHeight}
+            class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+        ) : (
+          <Image
+            src={image}
+            alt={title}
+            width={imageWidth}
+            height={imageHeight}
+            class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+            loading="lazy"
+          />
+        )}
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+      </div>
+    )
+  }
+
+  <div class="flex items-start space-x-4">
+    <div class="flex-shrink-0">
+      <div
+        class="w-12 h-12 rounded-full bg-sws-purple-600 dark:bg-sws-purple-600 flex items-center justify-center glow-purple"
+      >
+        <Icon name={icon} class="w-6 h-6 text-white" />
+      </div>
+    </div>
+
+    <div class="flex-1 min-w-0">
+      <h3
+        class="text-xl font-bold font-orbitron text-white mb-2 group-hover:text-glow-cyan transition-all duration-300"
+      >
+        {title}
+      </h3>
+      <p class="text-gray-300 text-sm leading-relaxed">
+        {description}
+      </p>
+    </div>
+  </div>
+
+  {
+    href && (
+      <div class="mt-4 flex items-center text-sws-cyan-500 text-sm font-medium group-hover:text-glow-cyan transition-all duration-300">
+        <span>Learn more</span>
+        <Icon
+          name="tabler:arrow-right"
+          class="w-4 h-4 ml-1 transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </div>
+    )
+  }
+</div>
+
+<script>
+  // Add click handler for cards with href
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('[data-href]');
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const href = card.getAttribute('data-href');
+        if (href) {
+          window.location.href = href;
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,168 @@
+{
+  "projects": [
+    {
+      "slug": "subspace-quantum-dynamics-initiative",
+      "prompt": "Futuristic quantum dynamics laboratory with subspace technology. Scientists working with holographic displays and tricorder. Star Trek inspired science facility."
+    },
+    {
+      "slug": "project-subspace-rift",
+      "prompt": "Futuristic terraforming laboratory with quantum technology. Scientists working with holographic displays and sensor array. Star Trek inspired science facility."
+    },
+    {
+      "slug": "tellarite-collaborative-research",
+      "prompt": "Futuristic terraforming laboratory with photonic technology. Scientists working with holographic displays and pattern buffer. Star Trek inspired science facility."
+    },
+    {
+      "slug": "advanced-replicator-matrix-development",
+      "prompt": "Futuristic astro-sciences laboratory with bioneural technology. Scientists working with holographic displays and replicator matrix. Star Trek inspired science facility."
+    },
+    {
+      "slug": "astro-sciences-breakthrough-program",
+      "prompt": "Futuristic astro-sciences laboratory with transwarp technology. Scientists working with holographic displays and transporter pad. Star Trek inspired science facility."
+    },
+    {
+      "slug": "isolinear-astro-sciences-initiative",
+      "prompt": "Futuristic astro-sciences laboratory with isolinear technology. Scientists working with holographic displays and deflector dish. Star Trek inspired science facility."
+    },
+    {
+      "slug": "project-chroniton-radiation",
+      "prompt": "Futuristic astro-sciences laboratory with holographic technology. Scientists working with holographic displays and warp coil. Star Trek inspired science facility."
+    },
+    {
+      "slug": "cardassian-collaborative-research",
+      "prompt": "Futuristic xenolinguistics laboratory with chronometric technology. Scientists working with holographic displays and gel pack. Star Trek inspired science facility."
+    },
+    {
+      "slug": "advanced-isolinear-chip-development",
+      "prompt": "Futuristic temporal mechanics laboratory with graviton technology. Scientists working with holographic displays and isolinear chip. Star Trek inspired science facility."
+    },
+    {
+      "slug": "quantum-dynamics-breakthrough-program",
+      "prompt": "Futuristic quantum dynamics laboratory with tachyon technology. Scientists working with holographic displays and ODN relay. Star Trek inspired science facility."
+    },
+    {
+      "slug": "tetryon-cybernetics-initiative",
+      "prompt": "Futuristic cybernetics laboratory with tetryon technology. Scientists working with holographic displays and EPS conduit. Star Trek inspired science facility."
+    },
+    {
+      "slug": "project-temporal-anomaly",
+      "prompt": "Futuristic subspace physics laboratory with nadion technology. Scientists working with holographic displays and bio-filter. Star Trek inspired science facility."
+    }
+  ],
+  "pods": [
+    {
+      "slug": "subspace-communications-working-group",
+      "prompt": "Collaborative science pod workspace for Subspace Communications. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with subspace aesthetics."
+    },
+    {
+      "slug": "temporal-research-working-group",
+      "prompt": "Collaborative science pod workspace for Temporal Research. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with quantum aesthetics."
+    },
+    {
+      "slug": "xenobiology-studies-working-group",
+      "prompt": "Collaborative science pod workspace for Xenobiology Studies. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with photonic aesthetics."
+    },
+    {
+      "slug": "quantum-engineering-working-group",
+      "prompt": "Collaborative science pod workspace for Quantum Engineering. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with bioneural aesthetics."
+    },
+    {
+      "slug": "astro-sciences-working-group",
+      "prompt": "Collaborative science pod workspace for Astro-Sciences. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with transwarp aesthetics."
+    },
+    {
+      "slug": "cybernetic-enhancement-working-group",
+      "prompt": "Collaborative science pod workspace for Cybernetic Enhancement. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with isolinear aesthetics."
+    },
+    {
+      "slug": "terraforming-technology-working-group",
+      "prompt": "Collaborative science pod workspace for Terraforming Technology. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with holographic aesthetics."
+    },
+    {
+      "slug": "warp-drive-optimization-working-group",
+      "prompt": "Collaborative science pod workspace for Warp Drive Optimization. Holographic displays, curved screens, scientists in discussion. Futuristic meeting space with chronometric aesthetics."
+    }
+  ],
+  "blog": [
+    {
+      "slug": "breakthrough-in-nanoprobe-field-theory",
+      "prompt": "Scientific blog header image showing temporal anomaly visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "new-applications-for-sensor-array-in-terraforming",
+      "prompt": "Scientific blog header image showing subspace rift visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "understanding-quantum-singularity-a-comprehensive-guide",
+      "prompt": "Scientific blog header image showing quantum singularity visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "collaboration-with-memory-alpha-yields-results",
+      "prompt": "Scientific blog header image showing plasma storm visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "vulcan-methods-transform-astro-sciences",
+      "prompt": "Scientific blog header image showing neutrino field visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "the-future-of-positronic-research",
+      "prompt": "Scientific blog header image showing gravimetric distortion visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "breakthrough-in-plasma-field-theory",
+      "prompt": "Scientific blog header image showing chroniton radiation visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "new-applications-for-replicator-matrix-in-terraforming",
+      "prompt": "Scientific blog header image showing theta radiation visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "understanding-neutrino-field-a-comprehensive-guide",
+      "prompt": "Scientific blog header image showing omega particles visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "collaboration-with-daystrom-institute-yields-results",
+      "prompt": "Scientific blog header image showing tetryon pulse visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "betazoid-methods-transform-temporal-mechanics",
+      "prompt": "Scientific blog header image showing verteron array visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "the-future-of-duotronic-research",
+      "prompt": "Scientific blog header image showing temporal anomaly visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "breakthrough-in-isolinear-field-theory",
+      "prompt": "Scientific blog header image showing subspace rift visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "new-applications-for-pattern-buffer-in-stellar-cartography",
+      "prompt": "Scientific blog header image showing quantum singularity visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "understanding-verteron-array-a-comprehensive-guide",
+      "prompt": "Scientific blog header image showing plasma storm visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "collaboration-with-trill-science-ministry-yields-results",
+      "prompt": "Scientific blog header image showing neutrino field visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "bajoran-methods-transform-temporal-mechanics",
+      "prompt": "Scientific blog header image showing gravimetric distortion visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "the-future-of-graviton-research",
+      "prompt": "Scientific blog header image showing chroniton radiation visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "breakthrough-in-isolinear-field-theory",
+      "prompt": "Scientific blog header image showing theta radiation visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    },
+    {
+      "slug": "new-applications-for-warp-coil-in-terraforming",
+      "prompt": "Scientific blog header image showing omega particles visualization. Abstract data patterns, holographic projections, futuristic laboratory setting."
+    }
+  ]
+}

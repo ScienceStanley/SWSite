@@ -1,0 +1,162 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Clean Air Classrooms — DIY air quality monitoring for healthy learning',
+  description:
+    'Building air quality sensors with students to monitor and improve classroom environments. Data-driven approach to ensuring healthy learning spaces.',
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Project Hero -->
+  <Hero
+    id="project-hero"
+    image={{
+      src: '~/assets/images/projects/clean-air.png',
+      alt: 'Students in bright classroom with visible air particles and DIY sensors',
+    }}
+  />
+
+  <!-- Project Overview -->
+  <Content
+    id="overview"
+    title="Breathing Better, Learning Better"
+    subtitle="Student-built sensors for healthier classrooms"
+    content={`
+Poor air quality silently impacts learning. High CO2 levels reduce concentration. Particulate matter triggers allergies. Volatile compounds cause headaches. Yet most classrooms have no idea what students are breathing.
+
+Clean Air Classrooms changes that by putting air quality monitoring directly in students' hands.
+
+### The Problem
+
+Studies show that classroom air quality often exceeds recommended limits for:
+- **CO2**: Leading to drowsiness and poor focus
+- **PM2.5**: Microscopic particles that affect respiratory health
+- **VOCs**: Chemicals from cleaning products and materials
+- **Temperature & Humidity**: Comfort factors affecting learning
+
+### Our Solution
+
+Students build their own air quality sensors, learning electronics, programming, and environmental science while creating tools that directly improve their learning environment.
+    `}
+  />
+
+  <!-- Build Components -->
+  <Features2
+    id="components"
+    title="What Students Build"
+    subtitle="From components to insights in 5 sessions"
+    columns={2}
+    items={[
+      {
+        title: 'Sensor Array',
+        description:
+          'Multi-sensor module measuring CO2, PM2.5, temperature, humidity, and VOCs. Based on open-source designs with student modifications.',
+        icon: 'tabler:cpu',
+      },
+      {
+        title: 'Data Display',
+        description:
+          'LED indicators and LCD screens show real-time air quality. Color-coded alerts make problems immediately visible.',
+        icon: 'tabler:device-desktop',
+      },
+      {
+        title: 'Cloud Dashboard',
+        description:
+          'Web interface for tracking trends, comparing classrooms, and generating reports for school administrators.',
+        icon: 'tabler:cloud',
+      },
+      {
+        title: 'Action Plans',
+        description:
+          'Data-driven recommendations for improving air quality through ventilation, plants, schedule changes, and behavior modification.',
+        icon: 'tabler:checklist',
+      },
+    ]}
+  />
+
+  <!-- Learning Outcomes -->
+  <Content
+    id="learning"
+    isReversed
+    title="Skills for the Future"
+    content={`
+### Technical Skills
+- **Electronics**: Soldering, circuit design, sensor integration
+- **Programming**: Arduino/MicroPython for data collection
+- **Data Science**: Analysis, visualization, pattern recognition
+- **Web Development**: Creating dashboards and alerts
+
+### Scientific Understanding
+- **Environmental Science**: Air quality parameters and health impacts
+- **Chemistry**: Understanding pollutants and their sources
+- **Physics**: How sensors detect invisible particles
+- **Public Health**: Connection between environment and wellbeing
+
+### Life Skills
+- **Problem Solving**: Identifying and addressing environmental issues
+- **Collaboration**: Working in teams to build and deploy sensors
+- **Communication**: Presenting findings to administrators and parents
+- **Advocacy**: Using data to drive positive change
+    `}
+    image={{
+      src: '~/assets/images/projects/clean-air.png',
+      alt: 'Students assembling air quality sensors',
+    }}
+  />
+
+  <!-- Impact Stats -->
+  <Features2
+    id="impact"
+    title="Measurable Impact"
+    subtitle="Real improvements in real classrooms"
+    columns={3}
+    items={[
+      {
+        title: '73%',
+        description: 'Average reduction in CO2 levels after implementing student recommendations',
+        icon: 'tabler:trending-down',
+      },
+      {
+        title: '2,500+',
+        description: 'Classrooms monitored across 15 countries',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: '89%',
+        description: 'Of teachers report improved student focus after air quality improvements',
+        icon: 'tabler:brain',
+      },
+    ]}
+  />
+
+  <!-- Call to Action -->
+  <CallToAction
+    id="cta"
+    title="Clear the Air in Your School"
+    subtitle="Everything you need to start monitoring tomorrow"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Get Starter Kit',
+        href: '/contact?project=clean-air',
+        icon: 'tabler:package',
+      },
+      {
+        text: 'Teacher Resources',
+        href: '#',
+        icon: 'tabler:book',
+      },
+    ]}
+  >
+    <p class="text-lg text-gray-300">
+      Join hundreds of schools worldwide in the movement for healthier learning environments. Your students can be the
+      change agents their classrooms need.
+    </p>
+  </CallToAction>
+</Layout>

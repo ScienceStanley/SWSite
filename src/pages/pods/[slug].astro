@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+export async function getStaticPaths() {
+  const pods = await getCollection('pods');
+  return pods.map((pod) => ({
+    params: { slug: pod.id },
+    props: { pod },
+  }));
+}
+
+const { pod } = Astro.props;
+// With glob loader, content is in body property
+const PodContent = pod.body || '';
+
+const metadata = {
+  title: `${pod.data.title} — SwS Research Pod`,
+  description: pod.data.description,
+};
+
+// Use a fallback image for now since placeholder images don't exist yet
+const heroImage = '~/assets/images/hero/cosmic-molecular-journey.png';
+---
+
+<Layout metadata={metadata}>
+  <!-- Pod Hero -->
+  <Hero
+    id="pod-hero"
+    image={{
+      src: heroImage,
+      alt: pod.data.title,
+      width: 1920,
+      height: 1080,
+    }}
+  />
+
+  <!-- Pod Overview -->
+  <Content id="overview" title={pod.data.title} subtitle={pod.data.description}>
+    <div class="prose prose-lg dark:prose-invert max-w-none" set:html={PodContent} />
+  </Content>
+
+  <!-- Current Projects -->
+  <Features
+    id="current-projects"
+    title="Current Research Projects"
+    subtitle="Active initiatives within this pod"
+    columns={2}
+    items={[
+      {
+        title: 'Project Alpha',
+        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.',
+        icon: 'tabler:flask',
+      },
+      {
+        title: 'Project Beta',
+        description: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.',
+        icon: 'tabler:atom',
+      },
+      {
+        title: 'Project Gamma',
+        description: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.',
+        icon: 'tabler:dna',
+      },
+      {
+        title: 'Project Delta',
+        description: 'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.',
+        icon: 'tabler:microscope',
+      },
+    ]}
+  />
+
+  <!-- How to Join -->
+  <Content
+    id="join"
+    isReversed
+    title="Join This Pod"
+    content={`
+### Getting Involved
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Research pods are self-organizing teams that:
+
+- **Set their own priorities** - Define research questions that matter to your community
+- **Share resources** - Access tools, data, and expertise from the network
+- **Collaborate globally** - Connect with researchers worldwide
+- **Make an impact** - Drive real change through community science
+
+### Requirements
+
+- Passion for the research area
+- Commitment to open science principles
+- Willingness to collaborate
+- 2-4 hours per week availability
+
+### Next Steps
+
+1. Join our Discord community
+2. Introduce yourself in the pod channel
+3. Attend the weekly pod meeting
+4. Start contributing to active projects
+    `}
+    image={{
+      src: '~/assets/images/hero/about-hero.png',
+      alt: 'Join our research pod',
+    }}
+  />
+
+  <!-- Pod Stats -->
+  <Features
+    id="stats"
+    title="Pod Statistics"
+    subtitle="Our community in numbers"
+    columns={4}
+    items={[
+      {
+        title: pod.data.members ? `${pod.data.members}+` : '20+',
+        description: 'Active Members',
+        icon: 'tabler:users',
+      },
+      {
+        title: '5',
+        description: 'Current Projects',
+        icon: 'tabler:flask',
+      },
+      {
+        title: '12',
+        description: 'Publications',
+        icon: 'tabler:file-text',
+      },
+      {
+        title: '8',
+        description: 'Partner Orgs',
+        icon: 'tabler:building',
+      },
+    ]}
+  />
+
+  <!-- Call to Action -->
+  <CallToAction
+    id="cta"
+    title="Ready to Join?"
+    subtitle="Connect with researchers passionate about ${pod.data.focus || 'this area'}"
+    actions={[
+      {
+        text: 'Join Pod on Discord',
+        href: 'https://discord.com/invite/smarter',
+        target: '_blank',
+        icon: 'tabler:brand-discord',
+        variant: 'primary',
+      },
+      {
+        text: 'View All Pods',
+        href: '/pods',
+        icon: 'tabler:hexagons',
+      },
+    ]}
+  />
+</Layout>

@@ -11,7 +11,7 @@ metadata:
   title:
     default: Smarter with Science
     template: '%s — SwS'
-  description: "Democratizing science through community-driven research, open collaboration, and visual storytelling. Science for communities, by communities."
+  description: 'Democratizing science through community-driven research, open collaboration, and visual storytelling. Science for communities, by communities.'
   robots:
     index: true
     follow: true

@@ -1,0 +1,187 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'The Time Bank — Skill-sharing economy for community science',
+  description:
+    "Creating a skill-sharing economy where scientists trade expertise for community needs. One hour of your expertise equals one hour of someone else's.",
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Project Hero -->
+  <Hero
+    id="project-hero"
+    image={{
+      src: '~/assets/images/projects/time-bank.png',
+      alt: 'Community members exchanging glowing time crystals representing shared expertise',
+    }}
+  />
+
+  <!-- Project Overview -->
+  <Content
+    id="overview"
+    title="Time is the Universal Currency"
+    subtitle="Where scientific expertise meets community needs"
+    content={`
+What if a geneticist could trade DNA sequencing skills for web design? What if a community garden could exchange fresh produce for data analysis? The Time Bank makes these exchanges possible by creating an economy where all skills are valued equally.
+
+### The Problem We Solve
+
+Scientific expertise often stays locked in academic towers while communities struggle with problems scientists could easily solve. Meanwhile, scientists need skills they can't afford: graphic design, translation, childcare, equipment repair.
+
+### How It Works
+
+One hour of anyone's time equals one Time Credit. Teach a workshop on PCR techniques, earn credits. Spend them on Spanish lessons or bicycle repair. Every skill has equal value because everyone's time has equal worth.
+    `}
+  />
+
+  <!-- Exchange Examples -->
+  <Features2
+    id="exchanges"
+    title="Real Exchanges Happening Now"
+    subtitle="Science meeting community in unexpected ways"
+    columns={2}
+    items={[
+      {
+        title: 'Soil Testing → Web Design',
+        description:
+          'Agricultural scientist tests community garden soil in exchange for website creation by local teen coder.',
+        icon: 'tabler:arrow-left-right',
+      },
+      {
+        title: 'Statistics Help → Language Lessons',
+        description:
+          'Data analyst helps small business owner understand sales patterns, receives Mandarin lessons in return.',
+        icon: 'tabler:arrow-left-right',
+      },
+      {
+        title: 'Lab Equipment Training → Home Repairs',
+        description: 'Research technician teaches 3D printer operation, skilled carpenter fixes their leaking roof.',
+        icon: 'tabler:arrow-left-right',
+      },
+      {
+        title: 'Science Communication → Childcare',
+        description:
+          'PhD student gives public talks about climate change, parent cooperative provides babysitting during conferences.',
+        icon: 'tabler:arrow-left-right',
+      },
+    ]}
+  />
+
+  <!-- How It Benefits -->
+  <Content
+    id="benefits"
+    isReversed
+    title="Everyone Wins"
+    content={`
+### For Scientists
+- **Access services** you need but can't afford
+- **Build community** connections beyond academia
+- **Apply your skills** to real-world problems
+- **Learn new things** from unexpected teachers
+
+### For Communities
+- **Get expert help** for local challenges
+- **Value your skills** equally with PhDs
+- **Build resilience** through skill diversity
+- **Create connections** with research world
+
+### For Society
+- **Breaks down barriers** between "experts" and "public"
+- **Democratizes access** to scientific knowledge
+- **Values all contributions** equally
+- **Builds trust** in science through relationships
+    `}
+    image={{
+      src: '~/assets/images/projects/time-bank.png',
+      alt: 'Diverse community members exchanging skills',
+    }}
+  />
+
+  <!-- Platform Features -->
+  <Features2
+    id="features"
+    title="The Time Bank Platform"
+    subtitle="Making skill exchange simple and secure"
+    columns={3}
+    items={[
+      {
+        title: 'Skill Matching',
+        description: 'AI-powered system suggests perfect skill exchanges based on needs, availability, and location.',
+        icon: 'tabler:puzzle',
+      },
+      {
+        title: 'Trust System',
+        description: 'Reputation scores, skill verification, and community reviews ensure quality exchanges.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Time Tracking',
+        description: 'Simple logging system tracks hours exchanged. Mobile app for on-the-go recording.',
+        icon: 'tabler:clock',
+      },
+      {
+        title: 'Group Projects',
+        description: 'Pool time credits for larger community initiatives. Crowdsource expertise for big challenges.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Skill Building',
+        description: 'Identify skill gaps in your community. Organize workshops to build capacity.',
+        icon: 'tabler:school',
+      },
+      {
+        title: 'Impact Metrics',
+        description: 'Track value created, connections made, and problems solved through time exchange.',
+        icon: 'tabler:chart-line',
+      },
+    ]}
+  />
+
+  <!-- Success Stories -->
+  <Content
+    id="stories"
+    title="Stories of Exchange"
+    subtitle="Real impact through time trading"
+    content={`
+### The Water Quality Project
+When Flint needed independent water testing, 50 chemists donated 500 hours of analysis time. In exchange, community members provided translation services, helping scientists publish in multiple languages.
+
+### The Urban Farm Network
+Agricultural researchers traded crop optimization expertise for fresh produce. The time credits funded childcare during a major conference, enabling parent-scientists to attend.
+
+### The Open Lab Initiative
+Community college received $100,000 worth of equipment training through time exchange. Students now run professional-grade instruments, opening career paths previously inaccessible.
+    `}
+  />
+
+  <!-- Call to Action -->
+  <CallToAction
+    id="cta"
+    title="Your Time Has Value"
+    subtitle="Join the economy where everyone's hour counts equally"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Start Your Local Bank',
+        href: '/contact?project=time-bank',
+        icon: 'tabler:building-bank',
+      },
+      {
+        text: 'Browse Skills',
+        href: '#',
+        icon: 'tabler:search',
+      },
+    ]}
+  >
+    <p class="text-lg text-gray-300">
+      Whether you're offering CRISPR expertise or carpentry skills, your time has value in the Time Bank economy. Start
+      exchanging today.
+    </p>
+  </CallToAction>
+</Layout>

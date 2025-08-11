@@ -32,9 +32,9 @@ export default {
         serif: ['var(--aw-font-serif, ui-serif)', ...defaultTheme.fontFamily.serif],
         heading: ['var(--aw-font-heading, ui-sans-serif)', ...defaultTheme.fontFamily.sans],
         // SwS specific fonts
-        'orbitron': ['Orbitron', ...defaultTheme.fontFamily.sans],
-        'rajdhani': ['Rajdhani', ...defaultTheme.fontFamily.sans],
-        'pixel': ['"Press Start 2P"', ...defaultTheme.fontFamily.mono],
+        orbitron: ['Orbitron', ...defaultTheme.fontFamily.sans],
+        rajdhani: ['Rajdhani', ...defaultTheme.fontFamily.sans],
+        pixel: ['"Press Start 2P"', ...defaultTheme.fontFamily.mono],
       },
 
       animation: {

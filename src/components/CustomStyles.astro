@@ -48,20 +48,52 @@ import '@fontsource/press-start-2p';
     }
   }
 
-  /* SwS Custom Styles */
+  /* SwS Enhanced Glow System */
   .glow-purple {
     box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .glow-purple:hover {
+    box-shadow:
+      0 0 30px rgba(147, 51, 234, 0.8),
+      0 0 60px rgba(147, 51, 234, 0.4);
   }
 
   .glow-cyan {
     box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+    transition: box-shadow 0.3s ease;
   }
 
+  .glow-cyan:hover {
+    box-shadow:
+      0 0 30px rgba(6, 182, 212, 0.8),
+      0 0 60px rgba(6, 182, 212, 0.4);
+  }
+
+  /* Text glow variations */
   .text-glow {
     text-shadow: 0 0 10px currentColor;
   }
 
-  /* Gradient text */
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(147, 51, 234, 0.6);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+  }
+
+  /* Enhanced text glow on hover */
+  .group-hover\:text-glow-cyan:hover,
+  .group:hover .group-hover\:text-glow-cyan {
+    color: rgb(6 182 212);
+    text-shadow:
+      0 0 15px rgba(6, 182, 212, 0.8),
+      0 0 30px rgba(6, 182, 212, 0.4);
+  }
+
+  /* Enhanced gradient text */
   .gradient-text {
     background: linear-gradient(135deg, rgb(147 51 234), rgb(6 182 212));
     -webkit-background-clip: text;
@@ -69,7 +101,219 @@ import '@fontsource/press-start-2p';
     background-clip: text;
   }
 
-  /* Hover effects */
+  /* Navigation active state */
+  .aw-link-active {
+    color: rgb(147 51 234) !important;
+    position: relative;
+  }
+
+  .aw-link-active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(147 51 234), rgb(6 182 212));
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%,
+    100% {
+      opacity: 0.8;
+      box-shadow: 0 0 8px rgba(147, 51, 234, 0.6);
+    }
+    50% {
+      opacity: 1;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.8);
+    }
+  }
+
+  /* Mobile menu smooth transitions */
+  #header nav {
+    transition: all 0.3s ease-in-out;
+  }
+
+  #header.expanded {
+    transition: all 0.3s ease-in-out;
+  }
+
+  /* Mobile menu background blur effect */
+  @media (max-width: 1023px) {
+    #header.expanded {
+      background: rgba(10, 10, 10, 0.95) !important;
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  /* Navigation link hover effects */
+  #header nav a {
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  #header nav a:hover {
+    color: rgb(6 182 212) !important;
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+  }
+
+  /* Fix navigation text visibility */
+  #header nav a {
+    color: var(--aw-color-text-default);
+  }
+
+  .dark #header nav a {
+    color: rgb(229 236 246); /* Ensure visible in dark mode */
+  }
+
+  /* Add text-default utility if missing */
+  .text-default {
+    color: var(--aw-color-text-default);
+    opacity: 1 !important;
+  }
+
+  /* Ensure dark mode doesn't hide navigation */
+  .dark .text-default {
+    color: rgb(229 236 246) !important;
+  }
+
+  /* Force navigation visibility with high specificity */
+  #header nav {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  #header nav ul {
+    display: flex !important;
+    visibility: visible !important;
+  }
+
+  #header nav a {
+    display: flex !important;
+    color: rgb(229 236 246) !important; /* Force visible color */
+    opacity: 1 !important;
+  }
+
+  /* Dropdown menu styling */
+  .dropdown-menu {
+    transition: all 0.3s ease;
+  }
+
+  .dropdown-menu a:hover {
+    background-color: rgba(147, 51, 234, 0.1) !important;
+  }
+
+  /* SwS Project Card styling */
+  .sws-card {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(147, 51, 234, 0.2);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sws-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, rgb(147 51 234), rgb(6 182 212), rgb(147 51 234));
+    border-radius: 0.75rem;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+  }
+
+  .sws-card:hover {
+    border-color: transparent;
+    transform: translateY(-4px);
+    box-shadow:
+      0 10px 40px rgba(147, 51, 234, 0.3),
+      0 0 60px rgba(6, 182 212, 0.2);
+  }
+
+  .sws-card:hover::before {
+    opacity: 1;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(180deg);
+    }
+  }
+
+  /* Particle background for hero sections */
+  .particle-background {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .particle-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, rgba(147, 51, 234, 0.3), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(6, 182, 212, 0.3), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(147, 51, 234, 0.2), transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(6, 182, 212, 0.2), transparent);
+    background-repeat: repeat;
+    background-size: 150px 100px;
+    animation: float 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    33% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+    66% {
+      transform: translateY(-5px) rotate(-1deg);
+    }
+  }
+
+  /* Ensure content appears above particles */
+  .particle-background > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* SwS Card enhancements */
+  .sws-card {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(147, 51, 234, 0.2);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .sws-card:hover {
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Legacy hover effects */
   .hover-glow:hover {
     box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
     transform: translateY(-2px);

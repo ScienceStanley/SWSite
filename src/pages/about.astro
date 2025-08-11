@@ -4,47 +4,73 @@ import Hero from '~/components/widgets/Hero.astro';
 import Content from '~/components/widgets/Content.astro';
 
 const metadata = {
-  title: 'About SwS',
+  title: 'About SwS — Science for communities, by communities',
+  description:
+    'Learn about our mission to democratize science through community-driven research and decentralized collaboration.',
 };
 ---
 
 <Layout metadata={metadata}>
+  <!-- About Hero -->
   <Hero
-    tagline="About SwS"
-    title="Science for communities, by communities"
+    id="about-hero"
+    image={{
+      src: '~/assets/images/hero/about-hero-pixel.png',
+      alt: 'Decentralized network visualization representing community-driven science',
+    }}
   />
 
+  <!-- Mission Section -->
   <Content
+    id="mission"
     title="Our Mission"
-    subtitle="Democratizing science through open collaboration"
-  >
-    <Fragment slot="content">
-      <p class="text-lg">
-        Smarter with Science (SwS) is a decentralized science community that believes scientists are everyday heroes 
-        who push forward the frontier of human knowledge. We exist to help scientists focus on their science while 
-        we amplify their impact on the world.
-      </p>
-      <p class="text-lg mt-4">
-        Following principles of holacracy and open-source organization theory, SwS operates as a minimally 
-        hierarchical community of mutually supportive builders. We practice open science, decentralized science, 
-        and citizen science to solve real problems in real communities.
-      </p>
-    </Fragment>
-  </Content>
+    subtitle="Democratizing science through community-driven research"
+    content={`
+The future of science is **decentralized**, **accessible**, and **community-driven**. 
 
+No gatekeepers. No barriers. Just communities solving real problems with real science.
+
+### How We Work
+
+- **Open by Default** — Transparent methods, data, and results
+- **Community-Led** — Research priorities from real needs
+- **Accessible Always** — No PhD required
+- **Globally Connected** — Local action, worldwide collaboration
+    `}
+    image={{
+      src: '~/assets/images/about/mission-network.png',
+      alt: 'Decentralized network of diverse scientists and community members',
+      width: 600,
+      height: 600,
+    }}
+  />
+
+  <!-- Values Section -->
   <Content
+    id="values"
+    title="Our Values"
     isReversed
-    title="What We Do"
-    subtitle="Full-stack decentralized science agency"
-  >
-    <Fragment slot="content">
-      <ul class="space-y-2">
-        <li>🔬 Design and build scientific technology infrastructure</li>
-        <li>📊 Develop technology and data-driven research methodologies</li>
-        <li>📢 Communicate and amplify critical scientific research</li>
-        <li>🤝 Connect scientists with communities that need their expertise</li>
-        <li>☕ Host Science Sunday meetups to spark collaboration</li>
-      </ul>
-    </Fragment>
-  </Content>
+    content={`
+### 🔬 Scientific Rigor
+Real research, real standards, no compromise.
+
+### 🤝 Radical Inclusion  
+Science belongs to everyone. Full stop.
+
+### 🌍 Global Perspective
+Local problems, global solutions.
+
+### 🎯 Action-Oriented
+We build things that work.
+
+### 🚀 Future-Focused
+Today's community research, tomorrow's breakthrough.
+    `}
+    image={{
+      src: '~/assets/images/about/values-pillars.png',
+      alt: 'Five pillars supporting a thriving scientific community',
+      width: 600,
+      height: 600,
+    }}
+  />
 </Layout>
