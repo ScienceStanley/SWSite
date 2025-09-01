@@ -78,3 +78,4 @@ pnpm-lock.yaml
 *.old
 TODO.local.md
 .env.local
+.vercel
