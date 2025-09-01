@@ -1,57 +1,96 @@
 # 🧬 SwS Website - Smarter with Science
 
-> **Science for communities, by communities.** The official website for the Smarter with Science community - democratizing science through community-driven research.
+<div align="center">
+  <img src="src/assets/images/ui/sws-logo-icon-v2.png" alt="SwS Logo" width="120" />
+  
+  **Science for communities, by communities**
+  
+  [![Astro](https://img.shields.io/badge/Astro-v5.0-FF5D01?logo=astro)](https://astro.build)
+  [![Tailwind](https://img.shields.io/badge/Tailwind-v3.4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
+  [![License](https://img.shields.io/badge/License-MIT-9333EA)](LICENSE.md)
+  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+</div>
 
-**SwS Website** is built on [Astro](https://astro.build/) + [Tailwind CSS](https://tailwindcss.com/) using the AstroWind template as a foundation, customized with our cyberpunk utopian aesthetic.
+---
+
+## 🌟 About
+
+The **Smarter with Science (SwS)** website is the digital home of our community-driven science initiative. Built with a cyberpunk utopian aesthetic, it showcases our projects, connects researchers, and democratizes scientific discovery through beautiful, accessible design.
 
 ## 🚀 Quick Start
+
+### Prerequisites
+
+- **Node.js** 18+ and npm 9+
+- **Git** for version control
+- **Claude Code** (optional, for AI-assisted development)
+
+### Installation
 
 ```bash
 # Clone the repository
 git clone https://github.com/smarterwithscience/sws-website.git
-cd sws-website/sws-astrowind
+cd sws-website
 
 # Install dependencies
 npm install
 
+# Copy environment variables
+cp .env.example .env
+
 # Start development server
 npm run dev
 
-# Open http://localhost:4321
+# Open browser to http://localhost:4321
 ```
 
-## 🎨 Visual Style
+## 📖 Documentation
+
+- **[SETUP.md](SETUP.md)** - Detailed setup instructions
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** - How to contribute
+- **[MCP_GUIDE.md](MCP_GUIDE.md)** - AI agent configuration
+- **[.claude/](.claude/)** - Claude Code context files
+
+## 🎨 Design System
 
 Our website embodies a **cyberpunk utopian** aesthetic:
 
-- **Colors**: Purple (#9333ea) and Cyan (#06b6d4) on dark backgrounds
-- **Typography**: Orbitron (headers), Rajdhani (body)
-- **Design**: Minimal, clean, with subtle glow effects
-- **Philosophy**: Let the science speak through beauty
+| Element | Value | Usage |
+|---------|-------|-------|
+| **Primary Color** | Purple `#9333EA` | CTAs, links, emphasis |
+| **Secondary Color** | Cyan `#06B6D4` | Accents, highlights |
+| **Background** | Deep Black `#0A0A0A` | Main background |
+| **Header Font** | Orbitron | Futuristic, bold |
+| **Body Font** | Rajdhani | Clean, technical |
 
 ## 📁 Project Structure
 
 ```
-sws-astrowind/
+sws-website/
+├── .claude/            # AI agent context files
+├── .github/            # GitHub workflows and templates
 ├── src/
-│   ├── pages/          # Route pages
-│   ├── components/     # Reusable components
+│   ├── assets/         # Images, styles, fonts
+│   ├── components/     # Reusable Astro components
+│   ├── content/        # Markdown content (blog, projects, etc.)
 │   ├── layouts/        # Page layouts
-│   ├── content/        # Markdown content
-│   └── assets/         # Images, styles
+│   ├── pages/          # Route pages
+│   └── utils/          # Utility functions
 ├── public/             # Static assets
-├── scripts/            # Build & utility scripts
-├── tests/              # Visual & unit tests
-└── contexts/           # AI agent contexts
+├── scripts/            # Build and utility scripts
+├── tests/              # Test files
+└── package.json        # Dependencies and scripts
 ```
 
 ## 🛠️ Technology Stack
 
-- **Framework**: [Astro](https://astro.build) v4.x
-- **Styling**: Tailwind CSS with custom SwS design system
+- **Framework**: [Astro](https://astro.build) v5.x - Static site generator
+- **Styling**: [Tailwind CSS](https://tailwindcss.com) v3.x - Utility-first CSS
+- **Template**: [AstroWind](https://github.com/onwidget/astrowind) - Professional template
+- **Images**: GPT-4o (gpt-image-1) - AI-generated imagery
+- **Testing**: [Playwright](https://playwright.dev) - Visual regression testing
+- **Deployment**: [Vercel](https://vercel.com) - Edge deployment
 - **Content**: Markdown with content collections
-- **Testing**: Playwright for visual regression
-- **Deployment**: Vercel (automatic from main branch)
 
 ## 👥 For Different Contributors
 

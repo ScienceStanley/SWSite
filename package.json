@@ -28,7 +28,11 @@
     "test:visual": "tsx scripts/visual-test.ts",
     "visual:baseline": "playwright test --update-snapshots",
     "visual:compare": "playwright test",
-    "visual:report": "open tests/visual/report.html"
+    "visual:report": "open tests/visual/report.html",
+    "content:list": "node scripts/content-workflow.js list",
+    "content:list:research": "node scripts/content-workflow.js list research", 
+    "content:list:pods": "node scripts/content-workflow.js list pods",
+    "content:setup": "node scripts/content-workflow.js setup"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^6.3.5",
@@ -51,6 +55,7 @@
     "node-fetch": "^3.3.2",
     "openai": "^5.11.0",
     "puppeteer": "^24.16.0",
+    "sharp": "^0.34.3",
     "unpic": "^4.1.2"
   },
   "devDependencies": {
@@ -78,7 +83,6 @@
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "^0.14.1",
     "reading-time": "^1.5.0",
-    "sharp": "0.34.1",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.20.3",

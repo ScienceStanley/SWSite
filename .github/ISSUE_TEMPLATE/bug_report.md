@@ -1,8 +1,8 @@
 ---
 name: Bug Report
-about: Report something that's broken
+about: Report a bug to help us improve
 title: '[BUG] '
-labels: bug
+labels: bug, needs-triage
 assignees: ''
 ---
 
@@ -14,8 +14,8 @@ assignees: ''
 
 ## 🔄 Steps to Reproduce
 1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
+2. Click on '...'
+3. Scroll down to '...'
 4. See error
 
 ## ✅ Expected Behavior
@@ -25,12 +25,13 @@ assignees: ''
 <!-- What actually happened -->
 
 ## 🌐 Environment
-- **Browser**: [e.g. Chrome 119, Firefox 120]
+- **Browser**: [e.g. Chrome 120, Safari 17]
 - **Device**: [e.g. Desktop, iPhone 14]
 - **OS**: [e.g. macOS 14, Windows 11]
+- **Screen Size**: [e.g. 1920x1080, 390x844]
 
 ## 📝 Additional Context
 <!-- Add any other context about the problem here -->
 
-## 🔗 Possible Solution
-<!-- If you have ideas on how to fix this, please share! -->
+## 🔍 Possible Solution
+<!-- Optional: Suggest a fix or reason for the bug -->

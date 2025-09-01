@@ -3,6 +3,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Hero from '~/components/widgets/Hero.astro';
 import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
+import { processMarkdown } from '~/utils/markdown';
 
 const metadata = {
   title: 'Research Pods  Self-organizing scientific communities',
@@ -93,7 +94,7 @@ Research Pods are **autonomous teams** of 3-8 researchers, makers, and community
     items={[
       {
         title: '🔍 Join an Existing Pod',
-        description: `
+        description: processMarkdown(`
 **Getting started is simple:**
 
 1. **Explore** active pods above
@@ -102,11 +103,11 @@ Research Pods are **autonomous teams** of 3-8 researchers, makers, and community
 4. **Grow** your expertise
 
 *No PhD required! We value curiosity and commitment above credentials.*
-        `,
+        `),
       },
       {
         title: '🚀 Start a New Pod',
-        description: `
+        description: processMarkdown(`
 **Launch your own research team:**
 
 1. **Identify** community need
@@ -115,11 +116,11 @@ Research Pods are **autonomous teams** of 3-8 researchers, makers, and community
 4. **Launch** with SwS support
 
 *Have an idea that serves your community? We'll help you make it happen.*
-        `,
+        `),
       },
       {
         title: '💪 What We Provide',
-        description: `
+        description: processMarkdown(`
 **Full support ecosystem:**
 
 • Shared labs & equipment
@@ -129,7 +130,7 @@ Research Pods are **autonomous teams** of 3-8 researchers, makers, and community
 • Research tools & platforms
 
 *Every pod gets the resources they need to succeed.*
-        `,
+        `),
       },
     ]}
     classes={{
